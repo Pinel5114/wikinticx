@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Bluetooth - NTICx Wiki</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar bg-white border-bottom sticky-top d-lg-none">
+    <div class="container-fluid">
+      <button class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+        <i class="bi bi-list"></i>
+      </button>
+      <span class="navbar-brand mb-0 h1">Robot Bluetooth Wiki</span>
+    </div>
+  </nav>
+
+  <aside class="sidebar bg-white border-end d-none d-lg-block">
+    <div class="p-3">
+      <a class="brand-link" href="#inicio">
+        <i class="bi bi-cpu"></i>
+        <span>Robot Bluetooth</span>
+      </a>
+      <label class="form-label small text-secondary mt-4" for="searchInput">Buscar en la wiki</label>
+      <input type="search" id="searchInput" class="form-control mb-3" placeholder="Arduino, módulo Bluetooth HC-05, errores...">
+      <div class="list-group list-group-flush sidebar-nav" id="desktopNav">
+        <a class="list-group-item list-group-item-action" href="#inicio"><i class="bi bi-book"></i>Introducción</a>
+        <a class="list-group-item list-group-item-action" href="#herramientas"><i class="bi bi-tools"></i>Herramientas</a>
+        <a class="list-group-item list-group-item-action" href="#diseno"><i class="bi bi-rulers"></i>Diseño</a>
+        <a class="list-group-item list-group-item-action" href="#arquitectura"><i class="bi bi-diagram-3"></i>Arquitectura</a>
+        <a class="list-group-item list-group-item-action" href="#electronica"><i class="bi bi-lightning-charge"></i>Electrónica</a>
+        <a class="list-group-item list-group-item-action" href="#arduino"><i class="bi bi-motherboard"></i>Arduino</a>
+        <a class="list-group-item list-group-item-action" href="#componentes"><i class="bi bi-box-seam"></i>Componentes</a>
+        <a class="list-group-item list-group-item-action" href="#programacion"><i class="bi bi-code-slash"></i>Programación</a>
+        <a class="list-group-item list-group-item-action" href="#vibecoding"><i class="bi bi-stars"></i>Vibecoding</a>
+        <a class="list-group-item list-group-item-action" href="#sensores"><i class="bi bi-broadcast-pin"></i>Sensores</a>
+        <a class="list-group-item list-group-item-action" href="#diagnostico"><i class="bi bi-wrench-adjustable"></i>Diagnóstico</a>
+        <a class="list-group-item list-group-item-action" href="#glosario"><i class="bi bi-journal-text"></i>Glosario</a>
+        <a class="list-group-item list-group-item-action" href="#bitacora"><i class="bi bi-pencil-square"></i>Bitácora</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="mobileMenuLabel">Robot Bluetooth Wiki</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <input type="search" id="mobileSearchInput" class="form-control mb-3" placeholder="Buscar...">
+      <div class="list-group list-group-flush sidebar-nav" id="mobileNav">
+        <a class="list-group-item list-group-item-action" href="#inicio"><i class="bi bi-book"></i>Introducción</a>
+        <a class="list-group-item list-group-item-action" href="#herramientas"><i class="bi bi-tools"></i>Herramientas</a>
+        <a class="list-group-item list-group-item-action" href="#diseno"><i class="bi bi-rulers"></i>Diseño</a>
+        <a class="list-group-item list-group-item-action" href="#arquitectura"><i class="bi bi-diagram-3"></i>Arquitectura</a>
+        <a class="list-group-item list-group-item-action" href="#electronica"><i class="bi bi-lightning-charge"></i>Electrónica</a>
+        <a class="list-group-item list-group-item-action" href="#arduino"><i class="bi bi-motherboard"></i>Arduino</a>
+        <a class="list-group-item list-group-item-action" href="#componentes"><i class="bi bi-box-seam"></i>Componentes</a>
+        <a class="list-group-item list-group-item-action" href="#programacion"><i class="bi bi-code-slash"></i>Programación</a>
+        <a class="list-group-item list-group-item-action" href="#vibecoding"><i class="bi bi-stars"></i>Vibecoding</a>
+        <a class="list-group-item list-group-item-action" href="#sensores"><i class="bi bi-broadcast-pin"></i>Sensores</a>
+        <a class="list-group-item list-group-item-action" href="#diagnostico"><i class="bi bi-wrench-adjustable"></i>Diagnóstico</a>
+        <a class="list-group-item list-group-item-action" href="#glosario"><i class="bi bi-journal-text"></i>Glosario</a>
+        <a class="list-group-item list-group-item-action" href="#bitacora"><i class="bi bi-pencil-square"></i>Bitácora</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="content">
+    <section id="inicio" class="searchable mb-4">
+      <div class="bg-white border rounded-3 p-4 p-md-5">
+        <span class="badge text-bg-primary mb-3">Vista previa disponible para Robot_Bluetooth_Wiki_v3.html</span>
+        <h1 class="display-5 fw-semibold"><i class="bi bi-book me-2"></i>Robot Bluetooth - Wiki NTICx</h1>
+        <p class="lead mb-4">Guía interactiva para diseñar, armar, programar y mejorar un robot controlado por Bluetooth con Arduino.</p>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="border rounded-3 p-3 h-100">
+              <h2 class="h5">Objetivo</h2>
+              <p class="mb-0">Aprender robótica integrando diseño, electrónica, programación, diagnóstico y documentación.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="border rounded-3 p-3 h-100">
+              <h2 class="h5">Modalidad</h2>
+              <p class="mb-0">Trabajo por fases con checklists, pruebas pequeñas, bitácora y mejora continua.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="border rounded-3 p-3 h-100">
+              <h2 class="h5">Resultado</h2>
+              <p class="mb-0">Un robot funcional que pueda avanzar, girar, detenerse y sumar sensores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4">
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="h4">Progreso del proyecto</h2>
+              <div class="progress my-3" role="progressbar" aria-label="Progreso del proyecto">
+                <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+              </div>
+              <p id="progressText" class="text-secondary mb-0">0 de 0 tareas completadas</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="h4">Checklist rápido</h2>
+              <div class="row g-2">
+                <div class="col-sm-6"><label class="form-check"><input class="form-check-input task" type="checkbox"> Diseño terminado</label></div>
+                <div class="col-sm-6"><label class="form-check"><input class="form-check-input task" type="checkbox"> Materiales listos</label></div>
+                <div class="col-sm-6"><label class="form-check"><input class="form-check-input task" type="checkbox"> Circuito probado</label></div>
+                <div class="col-sm-6"><label class="form-check"><input class="form-check-input task" type="checkbox"> Código cargado</label></div>
+                <div class="col-sm-6"><label class="form-check"><input class="form-check-input task" type="checkbox"> Bluetooth funcionando</label></div>
+                <div class="col-sm-6"><label class="form-check"><input class="form-check-input task" type="checkbox"> Robot documentado</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="herramientas" class="searchable wiki-section section-soft-a">
+      <h2><i class="bi bi-tools"></i>Herramientas de trabajo</h2>
+      <p class="section-lead">En esta sección se organizan las herramientas que ayudan a pensar, simular, programar y documentar el robot antes de armarlo físicamente. La idea es bajar la ansiedad de "conectar todo ya" y trabajar como en un taller: primero diseño, después prueba, después montaje.</p>
+      <div class="accordion" id="herramientasAccordion">
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#herramientaPapel">Diseño en papel</button></h3>
+          <div id="herramientaPapel" class="accordion-collapse collapse show" data-bs-parent="#herramientasAccordion">
+            <div class="accordion-body">
+              <p>Antes de conectar componentes conviene dibujar el robot desde arriba y desde el costado. El dibujo no tiene que ser perfecto: debe servir para decidir dónde irá cada pieza.</p>
+              <ul>
+                <li>Marcar Arduino, driver L298N, batería, motores e interruptor.</li>
+                <li>Dejar acceso al puerto USB del Arduino.</li>
+                <li>Reservar espacio para sensores futuros.</li>
+                <li>Pensar por dónde pasarán los cables.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#herramientaTinkercad">Tinkercad</button></h3>
+          <div id="herramientaTinkercad" class="accordion-collapse collapse" data-bs-parent="#herramientasAccordion">
+            <div class="accordion-body">
+              <p>Tinkercad permite ensayar circuitos simples antes de usar hardware real. Es ideal para practicar entradas, salidas, motores y lógica de programación. Funciona como una maqueta digital: si algo falla, podemos corregirlo sin quemar componentes ni perder tiempo desarmando el robot.</p>
+              <ol>
+                <li>Encender un LED.</li>
+                <li>Leer un pulsador.</li>
+                <li>Controlar un motor.</li>
+                <li>Integrar una secuencia de movimiento.</li>
+              </ol>
+              <div class="alert alert-success mb-0">Un error en simulación cuesta segundos. Un error en hardware puede dañar un componente.</div>
+            </div>
+          </div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#herramientaIde">Arduino IDE</button></h3>
+          <div id="herramientaIde" class="accordion-collapse collapse" data-bs-parent="#herramientasAccordion">
+            <div class="accordion-body">
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead><tr><th>Acción</th><th>Ruta</th><th>Uso</th></tr></thead>
+                  <tbody>
+                    <tr><td>Crear</td><td>Archivo &gt; Nuevo</td><td>Iniciar un sketch.</td></tr>
+                    <tr><td>Seleccionar placa</td><td>Herramientas &gt; Placa &gt; Arduino UNO</td><td>Indicar el modelo conectado.</td></tr>
+                    <tr><td>Seleccionar puerto</td><td>Herramientas &gt; Puerto</td><td>Elegir el puerto USB correcto.</td></tr>
+                    <tr><td>Verificar</td><td>Botón de tilde</td><td>Compilar sin cargar.</td></tr>
+                    <tr><td>Cargar</td><td>Botón de flecha</td><td>Enviar el programa a la placa.</td></tr>
+                    <tr><td>Monitor Serie</td><td>Herramientas &gt; Monitor Serie</td><td>Ver mensajes y depurar variables.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="diseno" class="searchable wiki-section section-soft-b">
+      <h2><i class="bi bi-rulers"></i>Diseño del robot</h2>
+      <p class="section-lead">Aquí se trabaja la forma física del robot: chasis, distribución de peso, ubicación de componentes, acceso a cables y posibilidad de reparación. Un buen diseño evita que el robot funcione "solo cuando nadie lo toca".</p>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5">Preguntas guía</h3>
+              <ul>
+                <li>¿Dónde estará la batería?</li>
+                <li>¿Cómo se accederá al interruptor?</li>
+                <li>¿Los cables pueden tocar las ruedas?</li>
+                <li>¿Hay espacio para agregar sensores?</li>
+                <li>¿El peso queda equilibrado?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5">Errores comunes</h3>
+              <ul>
+                <li>No medir el chasis antes de montar.</li>
+                <li>Ubicar la batería donde desequilibra el robot.</li>
+                <li>No dejar lugar para cables Dupont.</li>
+                <li>No prever una forma simple de reparar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="alert alert-primary mt-3">La mayoría de los problemas de construcción se vuelven más simples cuando el diseño ya responde dónde va cada componente.</div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="arquitectura" class="searchable wiki-section section-soft-a">
+      <h2><i class="bi bi-diagram-3"></i>Arquitectura general</h2>
+      <p class="section-lead">Esta sección muestra cómo se comunican las partes principales del sistema. Pensarlo como arquitectura ayuda a entender que el robot no es una suma de piezas sueltas, sino una cadena de decisiones: recibir una orden, interpretarla y transformarla en movimiento.</p>
+      <div class="card">
+        <div class="card-body">
+          <p>El celular envía comandos por Bluetooth. El módulo Bluetooth HC-05 comunica esos comandos al Arduino. El Arduino interpreta la orden y controla el driver L298N, que entrega potencia a los motores.</p>
+          <pre class="diagram">
+Celular con app
+      |
+      v
+   Módulo Bluetooth HC-05
+      |
+      v
+Arduino UNO ---- Sensores opcionales
+      |
+      v
+Driver L298N
+  |       |
+Motor A  Motor B
+      ^
+      |
+  Baterías 18650</pre>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="electronica" class="searchable wiki-section section-soft-b">
+      <h2><i class="bi bi-lightning-charge"></i>Fundamentos de electrónica</h2>
+      <p class="section-lead">En esta parte se explican las ideas básicas que permiten conectar componentes sin hacerlo "a ciegas": voltaje, corriente, resistencia, polaridad, consumo y seguridad. No hace falta empezar con fórmulas; primero conviene construir intuiciones.</p>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">Voltaje</h3><p>Es la diferencia de potencial eléctrico. En la analogía de una cañería, el voltaje se parece a la presión del agua: cuanto mayor presión hay, más capacidad tiene el sistema de empujar el flujo.</p><p>Otra imagen útil es una roca en una montaña. Una roca muy arriba tiene más "ganas" de caer que una roca casi al nivel del suelo. Esa diferencia de altura se parece al voltaje: marca cuánta energía potencial hay disponible.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">Corriente o intensidad</h3><p>La corriente, también llamada intensidad, es la cantidad de carga eléctrica que circula por un circuito. En la cañería sería el caudal: cuánta agua pasa por segundo.</p><p>Un LED necesita poca corriente. Un motor DC necesita mucha más, especialmente al arrancar. Por eso los motores no deben alimentarse directamente desde un pin de Arduino.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">Resistencia</h3><p>La resistencia se opone al paso de la corriente. En una cañería sería un tramo angosto, una llave medio cerrada o una manguera doblada: la presión puede existir, pero el flujo queda limitado.</p><p>En electrónica, una resistencia puede proteger un LED limitando la corriente. Sin esa limitación, el LED puede recibir más corriente de la que soporta.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">Polaridad</h3><p>Los componentes deben conectarse respetando positivo y negativo. Algunos componentes, como LEDs, baterías, módulos y ciertos sensores, tienen una orientación correcta.</p><div class="alert alert-danger mb-0">Invertir polaridad puede dañar componentes. Antes de energizar el robot, revisar positivo, negativo y GND común.</div></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">Circuito cerrado</h3><p>La corriente solo circula si existe un recorrido completo desde la fuente, pasando por la carga, y volviendo a la fuente. Es como una pista circular: si falta un tramo, nada puede completar la vuelta.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">GND común</h3><p>Cuando Arduino, driver, sensores y módulo Bluetooth HC-05 trabajan juntos, necesitan una referencia común. Esa referencia suele ser GND. Si no comparten GND, las señales pueden volverse confusas o directamente no funcionar.</p></div></div></div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="arduino" class="searchable wiki-section section-soft-a">
+      <h2><i class="bi bi-motherboard"></i>Arduino UNO</h2>
+      <p class="section-lead">Esta sección presenta al Arduino como el cerebro del robot. Se trabaja qué tipos de señales puede leer, qué puede controlar y cómo se comunica con otros módulos, especialmente con el módulo Bluetooth HC-05.</p>
+      <div class="accordion" id="arduinoAccordion">
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#arduinoDigital">Entradas y salidas digitales</button></h3>
+          <div id="arduinoDigital" class="accordion-collapse collapse show" data-bs-parent="#arduinoAccordion">
+            <div class="accordion-body">Trabajan con dos estados: HIGH y LOW. Sirven para leer pulsadores, activar LEDs y enviar señales de control al L298N.</div>
+          </div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#arduinoAnalog">Entradas analógicas</button></h3>
+          <div id="arduinoAnalog" class="accordion-collapse collapse" data-bs-parent="#arduinoAccordion">
+            <div class="accordion-body">Permiten leer valores variables, por ejemplo luz con LDR o sensores que entregan tensión proporcional.</div>
+          </div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#arduinoPwm">PWM</button></h3>
+          <div id="arduinoPwm" class="accordion-collapse collapse" data-bs-parent="#arduinoAccordion">
+            <div class="accordion-body">PWM simula una salida variable encendiendo y apagando muy rápido. En el robot puede usarse para regular velocidad de motores.</div>
+          </div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#arduinoSerial">Comunicación serial</button></h3>
+          <div id="arduinoSerial" class="accordion-collapse collapse" data-bs-parent="#arduinoAccordion">
+            <div class="accordion-body">El módulo Bluetooth HC-05 usa comunicación serial para enviar caracteres al Arduino. Conviene probar primero con comandos simples como F, B, L, R y S. Si esos comandos aparecen bien en el Monitor Serie, la comunicación ya tiene una base confiable.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="componentes" class="searchable wiki-section section-soft-b">
+      <h2><i class="bi bi-box-seam"></i>Componentes y materiales</h2>
+      <p class="section-lead">Aquí se estudia cada pieza importante del robot: qué hace, por qué se usa, cómo se conecta y qué errores conviene evitar. Esta sección funciona como una ficha técnica simplificada para consultar durante el armado.</p>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-4"><article class="card h-100"><div class="card-body"><h3 class="h5">Arduino UNO</h3><p>Cerebro del robot. Lee comandos, procesa decisiones y envía señales al driver de motores.</p><span class="badge text-bg-secondary">5 V lógico</span></div></article></div>
+        <div class="col-md-6 col-xl-4"><article class="card h-100"><div class="card-body"><h3 class="h5">Módulo Bluetooth HC-05</h3><p>Módulo Bluetooth clásico. Recibe instrucciones desde el celular y las entrega al Arduino por comunicación serial usando TX y RX.</p><span class="badge text-bg-secondary">TX/RX</span></div></article></div>
+        <div class="col-md-6 col-xl-4"><article class="card h-100"><div class="card-body"><h3 class="h5">L298N</h3><p>Driver que permite controlar dirección y potencia de dos motores DC sin exigir corriente al Arduino.</p><span class="badge text-bg-secondary">Motores DC</span></div></article></div>
+        <div class="col-md-6 col-xl-4"><article class="card h-100"><div class="card-body"><h3 class="h5">Motores DC</h3><p>Transforman energía eléctrica en movimiento. Su velocidad puede variar con PWM.</p><span class="badge text-bg-secondary">Movimiento</span></div></article></div>
+        <div class="col-md-6 col-xl-4"><article class="card h-100"><div class="card-body"><h3 class="h5">Baterías 18650</h3><p>Fuente de energía del robot. Requieren cuidado, portapilas adecuado y verificación de polaridad.</p><span class="badge text-bg-danger">Seguridad</span></div></article></div>
+        <div class="col-md-6 col-xl-4"><article class="card h-100"><div class="card-body"><h3 class="h5">Cables Dupont</h3><p>Permiten conexiones rápidas. Deben quedar firmes para evitar fallas intermitentes.</p><span class="badge text-bg-secondary">Conexión</span></div></article></div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="programacion" class="searchable wiki-section section-soft-a">
+      <h2><i class="bi bi-code-slash"></i>Programación</h2>
+      <p class="section-lead">En esta sección se aprende a darle instrucciones al robot. Programar no es memorizar código: es ordenar pasos, guardar datos, tomar decisiones y repetir acciones hasta que el comportamiento sea el esperado.</p>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5">setup() y loop()</h3>
+              <p><code>setup()</code> se ejecuta una sola vez al encender o reiniciar el Arduino. Se usa para preparar el robot: indicar pines, iniciar la comunicación serial y dejar todo en estado seguro.</p>
+              <p><code>loop()</code> se ejecuta una y otra vez mientras el Arduino esté encendido. Es como el "mientras tanto" del robot: revisar si llegó un comando, decidir qué hacer y actualizar motores o sensores.</p>
+              <pre class="code-sample"><code>void setup() {
+  Serial.begin(9600);
+  // Preparar pines, motores y sensores.
+}
+
+void loop() {
+  if (Serial.available()) {
+    char comando = Serial.read();
+    // Interpretar comando y mover el robot.
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5">Comandos sugeridos</h3>
+              <ul>
+                <li>F: avanzar</li>
+                <li>B: retroceder</li>
+                <li>L: girar a la izquierda</li>
+                <li>R: girar a la derecha</li>
+                <li>S: detener</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 mt-1">
+        <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><h3 class="h5">Variables</h3><p>Una variable es una caja con nombre donde guardamos información. Por ejemplo, <code>velocidad = 180</code> puede indicar la potencia de los motores.</p></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><h3 class="h5">Tipos de datos</h3><p><code>int</code> guarda números enteros, <code>char</code> guarda un carácter como F o S, <code>bool</code> guarda verdadero/falso y <code>float</code> guarda decimales.</p></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><h3 class="h5">Condicionales</h3><p>Un <code>if</code> permite decidir. Ejemplo: si el comando es F, avanzar; si el comando es S, detener. Es la forma básica de hacer que el robot reaccione.</p></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><h3 class="h5">Funciones</h3><p>Una función agrupa instrucciones con un nombre. En vez de repetir código, podemos crear <code>avanzar()</code>, <code>girarIzquierda()</code> o <code>detener()</code>.</p></div></div></div>
+      </div>
+      <div class="alert alert-info mt-3">Ejemplo didáctico: programar un robot se parece a escribir una receta. Los ingredientes son los componentes, las variables guardan cantidades, las funciones son pasos reutilizables y el <code>loop()</code> revisa todo el tiempo si hay una nueva orden.</div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="vibecoding" class="searchable wiki-section section-soft-b">
+      <h2><i class="bi bi-stars"></i>Vibecoding y prompts</h2>
+      <p class="section-lead">Esta sección enseña a usar IA como compañera de trabajo técnico. El objetivo no es copiar código sin entenderlo, sino pedir ayuda con precisión, probar por partes y registrar qué cambió.</p>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3 class="h5">Método recomendado</h3>
+          <p>Trabajar con IA sirve mejor cuando se piden cambios pequeños, se prueban en hardware o simulación, y se registra qué funcionó.</p>
+          <div class="row g-3">
+            <div class="col-md-4"><div class="border rounded-3 p-3 h-100"><strong>1. Pedir</strong><p class="mb-0">Describir el componente, pines y resultado esperado.</p></div></div>
+            <div class="col-md-4"><div class="border rounded-3 p-3 h-100"><strong>2. Probar</strong><p class="mb-0">Compilar, cargar y verificar una sola conducta.</p></div></div>
+            <div class="col-md-4"><div class="border rounded-3 p-3 h-100"><strong>3. Registrar</strong><p class="mb-0">Anotar errores, cambios y solución en la bitácora.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3 class="h5">Constructor de prompt</h3>
+          <p class="text-secondary">Usar esta plantilla para pedir ayuda con código Arduino.</p>
+          <pre class="code-sample"><code>Estoy armando un robot Bluetooth con Arduino UNO.
+Componentes: módulo Bluetooth HC-05, L298N, dos motores DC y baterías 18650.
+Pines usados: [completar].
+Quiero que el robot haga: [completar].
+El problema observado es: [completar].
+Necesito una explicación paso a paso y código comentado.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="sensores" class="searchable wiki-section section-soft-a">
+      <h2><i class="bi bi-broadcast-pin"></i>Biblioteca de sensores</h2>
+      <p class="section-lead">Los sensores permiten que el robot deje de ser solo un vehículo controlado a distancia y empiece a responder al ambiente. Cada ficha incluye nombre técnico, nombre coloquial, uso típico y una idea de proyecto.</p>
+      <div class="accordion" id="sensoresAccordion">
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sensorUltrasonico">HC-SR04 - sensor ultrasónico</button></h3>
+          <div id="sensorUltrasonico" class="accordion-collapse collapse show" data-bs-parent="#sensoresAccordion"><div class="accordion-body"><p>Mide distancia emitiendo un pulso de sonido que rebota en un objeto y vuelve al sensor. El Arduino calcula la distancia según el tiempo que tarda en regresar.</p><ul><li><strong>Uso:</strong> evitar obstáculos.</li><li><strong>Pines comunes:</strong> VCC, GND, TRIG y ECHO.</li><li><strong>Idea:</strong> si detecta un objeto a menos de 15 cm, detener el robot.</li></ul></div></div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sensorLinea">TCRT5000 - sensor infrarrojo de línea</button></h3>
+          <div id="sensorLinea" class="accordion-collapse collapse" data-bs-parent="#sensoresAccordion"><div class="accordion-body"><p>Detecta contraste entre superficies claras y oscuras usando luz infrarroja. Es común en robots seguidores de línea.</p><ul><li><strong>Uso:</strong> seguir una cinta negra sobre fondo claro.</li><li><strong>Dato clave:</strong> necesita calibración según la luz del ambiente.</li><li><strong>Idea:</strong> hacer que el robot corrija su dirección si se sale de la línea.</li></ul></div></div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sensorLuz">LDR - sensor de luz</button></h3>
+          <div id="sensorLuz" class="accordion-collapse collapse" data-bs-parent="#sensoresAccordion"><div class="accordion-body"><p>Varía su resistencia según la cantidad de luz. Con una resistencia auxiliar forma un divisor de tensión que Arduino puede leer por una entrada analógica.</p><ul><li><strong>Uso:</strong> detectar luz ambiente.</li><li><strong>Ejemplo:</strong> encender luces del robot cuando baja la iluminación.</li><li><strong>Pregunta frecuente:</strong> si siempre lee valores parecidos, revisar el circuito divisor y probar con una linterna.</li></ul></div></div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sensorSonido">KY-038 - sensor de sonido</button></h3>
+          <div id="sensorSonido" class="accordion-collapse collapse" data-bs-parent="#sensoresAccordion"><div class="accordion-body"><p>Detecta intensidad sonora. Algunos módulos entregan salida digital, salida analógica o ambas.</p><ul><li><strong>Uso:</strong> reaccionar ante aplausos o ruidos fuertes.</li><li><strong>Cuidado:</strong> no reconoce palabras; solo cambios de sonido.</li><li><strong>Idea:</strong> un aplauso detiene el robot y dos aplausos lo vuelven a habilitar.</li></ul></div></div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="diagnostico" class="searchable wiki-section section-soft-b">
+      <h2><i class="bi bi-wrench-adjustable"></i>Centro de diagnóstico</h2>
+      <p class="section-lead">Cuando el robot falla, no conviene cambiar todo al azar. Esta sección propone mirar síntomas, aislar causas y probar por partes. Diagnosticar es convertir "no anda" en una pregunta concreta que sí se puede responder.</p>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white border">
+          <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Diagnóstico</th><th>Solución</th><th>Prevención</th></tr></thead>
+          <tbody>
+            <tr><td>No enciende</td><td>Batería descargada o polaridad incorrecta</td><td>Medir tensión y revisar positivo/negativo</td><td>Cargar batería y reconectar</td><td>Etiquetar cables</td></tr>
+            <tr><td>Un motor no gira</td><td>Cable suelto o salida invertida</td><td>Intercambiar motor A/B</td><td>Ajustar conexión o cambiar motor</td><td>Probar motores por separado</td></tr>
+            <tr><td>Bluetooth no conecta</td><td>Emparejamiento o baudios incorrectos</td><td>Verificar LED del módulo Bluetooth HC-05 y monitor serie</td><td>Revisar app, PIN y Serial.begin</td><td>Documentar configuración</td></tr>
+            <tr><td>Se reinicia al acelerar</td><td>Caída de tensión por consumo de motores</td><td>Medir tensión al arrancar motores</td><td>Separar alimentación o mejorar batería</td><td>No alimentar motores desde 5 V del Arduino</td></tr>
+            <tr><td>El robot avanza torcido</td><td>Motores con distinta velocidad, rueda floja o peso desbalanceado</td><td>Probar cada motor a la misma potencia y observar el chasis</td><td>Ajustar ruedas, corregir peso o compensar velocidad por código</td><td>Montar motores alineados y probar en superficie plana</td></tr>
+            <tr><td>Los comandos llegan cambiados</td><td>TX/RX invertidos, baudios distintos o app mal configurada</td><td>Imprimir cada carácter recibido en Monitor Serie</td><td>Revisar conexiones TX/RX y usar la misma velocidad serial</td><td>Usar una tabla de pines del proyecto</td></tr>
+            <tr><td>El driver L298N se calienta</td><td>Consumo alto, motores trabados o tensión inadecuada</td><td>Detener motores y revisar si giran libres</td><td>Reducir carga, revisar alimentación o usar driver más eficiente</td><td>No bloquear ruedas y medir consumo</td></tr>
+            <tr><td>Un sensor siempre marca lo mismo</td><td>Pin incorrecto, falta de GND común o sensor mal alimentado</td><td>Probar lectura mínima con un sketch simple</td><td>Corregir pines, alimentación y referencia GND</td><td>Probar sensores aislados antes de integrarlos</td></tr>
+            <tr><td>El código compila pero no hace nada</td><td>Lógica incompleta, condición que nunca se cumple o pines mal definidos</td><td>Agregar mensajes con Serial.println en cada paso</td><td>Verificar variables, comandos y llamadas a funciones</td><td>Programar por bloques pequeños</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="accordion mt-3" id="faqDiagnostico">
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqNoAnda">¿Por dónde empiezo si "no anda"?</button></h3>
+          <div id="faqNoAnda" class="accordion-collapse collapse show" data-bs-parent="#faqDiagnostico"><div class="accordion-body">Empezar por alimentación. Luego probar Arduino solo, después módulo Bluetooth HC-05 solo, después driver L298N con un motor, y recién al final integrar todo. Cada prueba debe responder una pregunta concreta.</div></div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqMultimetro">¿Qué conviene medir con multímetro?</button></h3>
+          <div id="faqMultimetro" class="accordion-collapse collapse" data-bs-parent="#faqDiagnostico"><div class="accordion-body">Medir tensión de baterías, continuidad de cables, tensión en 5 V, tensión en el driver y polaridad antes de conectar. No medir corriente sin saber cómo se conecta el multímetro en serie.</div></div>
+        </article>
+        <article class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqSerial">¿Para qué sirve Serial.println?</button></h3>
+          <div id="faqSerial" class="accordion-collapse collapse" data-bs-parent="#faqDiagnostico"><div class="accordion-body">Sirve para que el Arduino "hable" durante la prueba. Puede mostrar qué comando llegó, qué valor leyó un sensor o qué función se ejecutó. Es una lupa para mirar el programa por dentro.</div></div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="glosario" class="searchable wiki-section section-soft-a">
+      <h2><i class="bi bi-journal-text"></i>Glosario técnico</h2>
+      <p class="section-lead">El glosario reúne palabras que aparecen durante el proyecto. Sirve para estudiar, consultar durante el armado y escribir mejor la bitácora del equipo.</p>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">GND</h3><p class="mb-0">Referencia común de tierra del circuito.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">PWM</h3><p class="mb-0">Técnica para controlar potencia promedio con pulsos rápidos.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Serial</h3><p class="mb-0">Comunicación de datos bit a bit entre dispositivos.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Driver</h3><p class="mb-0">Módulo que permite manejar cargas que necesitan más corriente que Arduino.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Voltaje</h3><p class="mb-0">Diferencia de potencial. En la analogía del agua, se parece a la presión.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Corriente o intensidad</h3><p class="mb-0">Cantidad de carga que circula. En la analogía del agua, se parece al caudal.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Resistencia</h3><p class="mb-0">Oposición al paso de corriente. Puede proteger componentes limitando el flujo eléctrico.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Baudios</h3><p class="mb-0">Velocidad de comunicación serial. Arduino y módulo Bluetooth HC-05 deben usar la misma velocidad.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">TX y RX</h3><p class="mb-0">TX transmite datos y RX recibe datos. Normalmente TX de un dispositivo va al RX del otro.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Sketch</h3><p class="mb-0">Nombre que Arduino IDE usa para un programa de Arduino.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Compilar</h3><p class="mb-0">Revisar y transformar el código para que pueda ejecutarse en la placa.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Depurar</h3><p class="mb-0">Buscar errores de manera ordenada usando pruebas, mensajes y observación.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">LocalStorage</h3><p class="mb-0">Almacenamiento del navegador usado por esta wiki para guardar checklist y bitácora.</p></div></div></div>
+        <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h6">Divisor de tensión</h3><p class="mb-0">Circuito con resistencias que permite obtener una tensión intermedia. Es común con sensores LDR.</p></div></div></div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="bitacora" class="searchable wiki-section section-soft-b">
+      <h2><i class="bi bi-pencil-square"></i>Bitácora del equipo</h2>
+      <p class="section-lead">La bitácora sirve para registrar decisiones, pruebas, errores y aprendizajes. En proyectos reales, documentar es tan importante como construir: permite volver atrás, explicar avances y compartir soluciones con otros grupos.</p>
+      <div class="card">
+        <div class="card-body">
+          <p class="text-secondary">Registrar avances, problemas, hipótesis, pruebas y decisiones. El contenido queda guardado en este navegador con LocalStorage.</p>
+          <textarea id="bitacoraTexto" class="form-control" rows="10" placeholder="Fecha, integrante, avance, problema encontrado y solución aplicada..."></textarea>
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-outline-danger" id="clearLogBtn" type="button"><i class="bi bi-trash3"></i> Limpiar bitácora</button>
+            <button class="btn btn-outline-secondary" id="copyLogBtn" type="button"><i class="bi bi-clipboard"></i> Copiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="topBtn" class="btn btn-primary rounded-circle" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
